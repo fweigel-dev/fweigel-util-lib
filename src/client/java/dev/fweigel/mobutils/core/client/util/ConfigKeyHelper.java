@@ -9,17 +9,17 @@ import net.minecraft.resources.Identifier;
  *
  * <p>Usage:
  * <pre>{@code
- * configKey = ConfigKeyHelper.register(MyMod.MOD_ID, "key.mymod.config", GLFW.GLFW_KEY_U);
+ * configKey = ConfigKeyHelper.register(MyMod.MOD_ID, "key.mymod.config", InputConstants.KEY_U);
  * }</pre>
  */
 public final class ConfigKeyHelper {
 
     private ConfigKeyHelper() {}
 
-    public static KeyMapping register(String modId, String translationKey, int glfwKey) {
+    public static KeyMapping register(String modId, String translationKey, int keyCode) {
         KeyMapping.Category keyCategory = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath(modId, "general"));
         return KeyMappingHelper.registerKeyMapping(
-                new KeyMapping(translationKey, glfwKey, keyCategory));
+                new KeyMapping(translationKey, keyCode, keyCategory));
     }
 }

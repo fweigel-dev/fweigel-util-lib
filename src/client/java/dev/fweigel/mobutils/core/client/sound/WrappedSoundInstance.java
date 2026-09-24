@@ -22,8 +22,13 @@ public class WrappedSoundInstance implements SoundInstance {
     }
 
     @Override
-    public WeighedSoundEvents resolve(SoundManager soundManager) {
-        return wrapped.resolve(soundManager);
+    public WeighedSoundEvents getOrResolve(SoundManager soundManager) {
+        return wrapped.getOrResolve(soundManager);
+    }
+
+    @Override
+    public WeighedSoundEvents getSoundEvent() {
+        return wrapped.getSoundEvent();
     }
 
     @Override
@@ -79,5 +84,15 @@ public class WrappedSoundInstance implements SoundInstance {
     @Override
     public SoundInstance.Attenuation getAttenuation() {
         return wrapped.getAttenuation();
+    }
+
+    @Override
+    public boolean canStartSilent() {
+        return wrapped.canStartSilent();
+    }
+
+    @Override
+    public boolean canPlaySound() {
+        return wrapped.canPlaySound();
     }
 }
