@@ -1,6 +1,7 @@
 package dev.fweigel.mobutils.core.client.ui;
 
 import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
@@ -158,7 +159,7 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
 
         @Override
         public boolean mouseClicked(MouseButtonEvent event, boolean consumed) {
-            if (!consumed && event.button() == 0) {
+            if (!consumed && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
                 int rowLeft = getX() + getWidth() / 2 - ModScreen.BUTTON_WIDTH / 2;
                 int rightX  = rowLeft + ModScreen.CARD_W + ModScreen.COL_GAP;
                 int cardY   = getY();
@@ -205,7 +206,7 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
 
         @Override
         public boolean mouseClicked(MouseButtonEvent event, boolean consumed) {
-            if (!consumed && event.button() == 0) {
+            if (!consumed && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
                 int cardX = getX() + getWidth() / 2 - ModScreen.CARD_W / 2;
                 if (isCardClick(event, cardX, getY())) { spec.click(); return true; }
             }
