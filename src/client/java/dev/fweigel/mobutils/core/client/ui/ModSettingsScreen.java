@@ -1,7 +1,9 @@
 package dev.fweigel.mobutils.core.client.ui;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 import java.util.function.Supplier;
@@ -17,8 +19,15 @@ public abstract class ModSettingsScreen extends ModScreen {
     private static final int LIST_TOP     = 32;
     private static final int DONE_RESERVE = 36;
 
+    private final Screen parent;
+
     protected ModSettingsScreen(Component title) {
+        this(title, null);
+    }
+
+    protected ModSettingsScreen(Component title, Screen parent) {
         super(title);
+        this.parent = parent;
     }
 
     /** Add all settings entries to the list. Called once per {@link #init()}. */
@@ -34,6 +43,15 @@ public abstract class ModSettingsScreen extends ModScreen {
                 Component.translatable("gui.done"), b -> this.onClose()
         ).bounds(this.width / 2 - BUTTON_WIDTH / 2, this.height - DONE_RESERVE + 8,
                  BUTTON_WIDTH, BUTTON_HEIGHT).build());
+    }
+
+    @Override
+    public void onClose() {
+        if (parent != null) {
+            Minecraft.getInstance().setScreenAndShow(parent);
+        } else {
+            super.onClose();
+        }
     }
 
     @Override

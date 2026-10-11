@@ -5,7 +5,11 @@
   "name": "fweigel-util-lib",
   "description": "Shared library for mob utility mods.",
   "authors": ["fweigel-dev"],
-  "contact": {},
+  "contact": {
+    "homepage": "https://github.com/fweigel-dev/fweigel-util-lib",
+    "sources": "https://github.com/fweigel-dev/fweigel-util-lib",
+    "issues": "https://github.com/fweigel-dev/fweigel-util-lib/issues"
+  },
   "license": "CC-BY-4.0",
   "icon": "assets/fweigel-util-lib/icon.png",
   "environment": "*",
