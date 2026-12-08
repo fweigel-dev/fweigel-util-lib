@@ -7,6 +7,10 @@ import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 
+/**
+ * @deprecated no longer used by the library; volumes are applied inside the sound engine instead.
+ */
+@Deprecated
 public class WrappedSoundInstance implements SoundInstance {
     private final SoundInstance wrapped;
     private final float volumeMultiplier;
@@ -22,8 +26,8 @@ public class WrappedSoundInstance implements SoundInstance {
     }
 
     @Override
-    public WeighedSoundEvents getOrResolve(SoundManager soundManager) {
-        return wrapped.getOrResolve(soundManager);
+    public boolean resolveAndSelectSound(SoundManager soundManager) {
+        return wrapped.resolveAndSelectSound(soundManager);
     }
 
     @Override

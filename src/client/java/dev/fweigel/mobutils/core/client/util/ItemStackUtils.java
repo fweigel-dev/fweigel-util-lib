@@ -4,9 +4,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.Container;
 
-/**
- * Utility methods for working with collections of item stacks.
- */
 public final class ItemStackUtils {
 
     private ItemStackUtils() {}
@@ -32,9 +29,6 @@ public final class ItemStackUtils {
         return firstStack;
     }
 
-    /**
-     * Overload for {@link Container} (e.g. block entities).
-     */
     public static ItemStack getUniformItem(Container container) {
         Item singleType = null;
         ItemStack firstStack = ItemStack.EMPTY;

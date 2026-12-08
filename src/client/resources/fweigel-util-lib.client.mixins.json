@@ -3,7 +3,9 @@
   "package": "dev.fweigel.mobutils.core.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "SoundEngineMixin"
+    "ChannelMixin",
+    "SoundEngineMixin",
+    "SubtitleOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -55,12 +55,10 @@ public abstract class ModSettingsScreen extends ModScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(this.font, this.title, this.width / 2, TITLE_Y, 0xFFFFFFFF);
     }
-
-    // ── Button builder helpers ─────────────────────────────────────────────────
 
     /** Builds a self-refreshing half-width (96 px) button. */
     protected Button buildHalfButton(Supplier<Component> label, Runnable action) {

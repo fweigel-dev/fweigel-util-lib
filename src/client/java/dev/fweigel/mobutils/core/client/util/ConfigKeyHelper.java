@@ -4,14 +4,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 
-/**
- * Helper for registering a mod config key binding.
- *
- * <p>Usage:
- * <pre>{@code
- * configKey = ConfigKeyHelper.register(MyMod.MOD_ID, "key.mymod.config", InputConstants.KEY_U);
- * }</pre>
- */
 public final class ConfigKeyHelper {
 
     private ConfigKeyHelper() {}

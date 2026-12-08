@@ -33,8 +33,6 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         return this.getX() + this.width / 2 - this.getRowWidth() / 2;
     }
 
-    // ── Entry-addition API ─────────────────────────────────────────────────────
-
     public void addWide(AbstractWidget widget) {
         addEntry(new WideEntry(widget));
     }
@@ -59,11 +57,7 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         addEntry(new SingleCardEntry(spec, btn), ModScreen.CARD_H + ModScreen.ROW_GAP);
     }
 
-    // ── Abstract base entry ────────────────────────────────────────────────────
-
     public abstract static class Entry extends ContainerObjectSelectionList.Entry<Entry> {}
-
-    // ── Wide button entry ──────────────────────────────────────────────────────
 
     public static class WideEntry extends Entry {
         private final AbstractWidget widget;
@@ -73,11 +67,11 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor g, int mx, int my, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor g, boolean hovered) {
             int cx = getX() + getWidth() / 2;
             widget.setPosition(cx - widget.getWidth() / 2,
                     getY() + (getHeight() - widget.getHeight()) / 2);
-            widget.extractRenderState(g, mx, my, delta);
+            widget.extractRenderState(g);
         }
 
         @Override
@@ -90,8 +84,6 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
             return List.of(widget);
         }
     }
-
-    // ── Split (two-column) button entry ───────────────────────────────────────
 
     public static class SplitEntry extends Entry {
         private final AbstractWidget left;
@@ -103,13 +95,13 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor g, int mx, int my, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor g, boolean hovered) {
             int rowLeft = getX() + getWidth() / 2 - ModScreen.BUTTON_WIDTH / 2;
             int btnY    = getY() + (getHeight() - left.getHeight()) / 2;
             left.setPosition(rowLeft, btnY);
             right.setPosition(rowLeft + ModScreen.CARD_W + ModScreen.COL_GAP, btnY);
-            left.extractRenderState(g, mx, my, delta);
-            right.extractRenderState(g, mx, my, delta);
+            left.extractRenderState(g);
+            right.extractRenderState(g);
         }
 
         @Override
@@ -122,8 +114,6 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
             return List.of(left, right);
         }
     }
-
-    // ── Split card entry (two cards + two buttons) ─────────────────────────────
 
     public static class SplitCardEntry extends Entry {
         private final CardSpec leftSpec;
@@ -140,7 +130,9 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor g, int mx, int my, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor g, boolean hovered) {
+            int mx = g.mouseX();
+            int my = g.mouseY();
             int rowLeft = getX() + getWidth() / 2 - ModScreen.BUTTON_WIDTH / 2;
             int rightX  = rowLeft + ModScreen.CARD_W + ModScreen.COL_GAP;
             int cardY   = getY();
@@ -153,8 +145,8 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
 
             leftBtn.setPosition(rowLeft, btnY);
             rightBtn.setPosition(rightX, btnY);
-            leftBtn.extractRenderState(g, mx, my, delta);
-            rightBtn.extractRenderState(g, mx, my, delta);
+            leftBtn.extractRenderState(g);
+            rightBtn.extractRenderState(g);
         }
 
         @Override
@@ -180,8 +172,6 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         }
     }
 
-    // ── Single card entry (one centered card + one button) ─────────────────────
-
     public static class SingleCardEntry extends Entry {
         private final CardSpec spec;
         private final AbstractWidget btn;
@@ -192,7 +182,9 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor g, int mx, int my, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor g, boolean hovered) {
+            int mx = g.mouseX();
+            int my = g.mouseY();
             int cardX = getX() + getWidth() / 2 - ModScreen.CARD_W / 2;
             int cardY = getY();
             int btnY  = cardY + ModScreen.CARD_PREV_H + ModScreen.CARD_BTN_GAP;
@@ -201,7 +193,7 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
             drawPauseIndicator(g, mx, my, spec, cardX, cardY);
 
             btn.setPosition(getX() + getWidth() / 2 - btn.getWidth() / 2, btnY);
-            btn.extractRenderState(g, mx, my, delta);
+            btn.extractRenderState(g);
         }
 
         @Override
@@ -224,8 +216,6 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         }
     }
 
-    // ── CardSpec ───────────────────────────────────────────────────────────────
-
     public abstract static class CardSpec {
 
         public static CardSpec image(Supplier<Identifier> imageSupplier) {
@@ -240,7 +230,6 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
             return new AnimSpec(framesSupplier, frameMs, pausable);
         }
 
-        /** Returns the identifier to display right now. */
         public abstract Identifier frame();
 
         public boolean isPausable() { return false; }
@@ -250,15 +239,11 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
         /** Whether to show the pause/play icon at the given mouse position. */
         public boolean showIndicator(int mx, int my, int cardX, int cardY) { return false; }
 
-        // ── ImageSpec ──────────────────────────────────────────────────────────
-
         private static final class ImageSpec extends CardSpec {
             private final Supplier<Identifier> src;
             ImageSpec(Supplier<Identifier> src) { this.src = src; }
             @Override public Identifier frame() { return src.get(); }
         }
-
-        // ── AnimSpec ───────────────────────────────────────────────────────────
 
         private static final class AnimSpec extends CardSpec {
             private final Supplier<Identifier[]> src;
@@ -299,8 +284,6 @@ public class ModOptionsList extends ContainerObjectSelectionList<ModOptionsList.
             }
         }
     }
-
-    // ── Shared helpers ─────────────────────────────────────────────────────────
 
     private static boolean isCardClick(MouseButtonEvent event, int cardX, int cardY) {
         return event.x() >= cardX && event.x() < cardX + ModScreen.CARD_W

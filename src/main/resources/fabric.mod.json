@@ -13,6 +13,9 @@
   "license": "CC-BY-4.0",
   "icon": "assets/fweigel-util-lib/icon.png",
   "environment": "*",
+  "entrypoints": {
+    "client": ["dev.fweigel.mobutils.core.client.FweigelUtilLibClient"]
+  },
   "mixins": [
     {
       "config": "fweigel-util-lib.client.mixins.json",
@@ -20,8 +23,8 @@
     }
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": ">=26.3",
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.4",
     "java": ">=21",
     "fabric-api": "*"
   }

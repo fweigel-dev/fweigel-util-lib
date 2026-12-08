@@ -4,6 +4,12 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
+/**
+ * Old per-mod volume hook, kept so older mod versions keep working.
+ *
+ * @deprecated use {@link SoundVolumes}, which is shared between all mods and saved globally.
+ */
+@Deprecated
 public final class SoundVolumeRegistry {
 
     private static final Map<String, Supplier<Float>> ENTRIES = new ConcurrentHashMap<>();
@@ -13,6 +19,7 @@ public final class SoundVolumeRegistry {
     }
 
     public static float getVolume(String soundPath) {
+        if (ENTRIES.isEmpty()) return 1.0f;
         for (Map.Entry<String, Supplier<Float>> entry : ENTRIES.entrySet()) {
             if (soundPath.startsWith(entry.getKey())) {
                 return entry.getValue().get();
